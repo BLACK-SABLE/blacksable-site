@@ -1007,9 +1007,32 @@ try {
         return true;
       }
     }
+    if (fromLink()) return true;   // ушли на страницу цвета из ссылки
     if (!colorEds().length) log('ВНИМАНИЕ: в данных нет цвета «' + PAGE_COLOR + '»');
     start();
     return true;
+  }
+
+  // 15.12.2026: ссылка с ?editionuid=… (фид Яндекс Товаров, корзина, рассылки) открывает ИМЕННО эту модификацию.
+  // Раньше страница цвета показывала свой цвет и «Оформить предзаказ», даже если в ссылке был другой цвет в наличии.
+  // Цвет из ссылки со своей страницей → переходим на неё с той же ссылкой; без своей страницы → показываем его здесь.
+  function fromLink() {
+    var m = location.search.match(/[?&]editionuid=(\d+)/);
+    if (!m || !P) return false;
+    var ed = P.editions.filter(function (e) { return String(e.uid) === m[1]; })[0];
+    if (!ed) return false;
+    if (P.sizeKey && ed[P.sizeKey] != null) savedSize = String(ed[P.sizeKey]);
+    if (AUTO || !P.colorKey || !ed[P.colorKey] || colorMatch(ed, PAGE_COLOR)) return false;
+    var col = ed[P.colorKey];
+    var own = COLORS.filter(function (c) { return sameVal(c.name, col) && normPath(c.url) !== curPath; })[0];
+    if (own) {
+      log('цвет из ссылки «' + col + '» — на его страницу:', own.url);
+      location.replace(own.url + location.search + location.hash);
+      return true;
+    }
+    log('цвет из ссылки «' + col + '» без своей страницы — показываем здесь');
+    PAGE_COLOR = col;
+    return false;
   }
 
   // данные, которые Тильда уже скачала для карточки (их перехватывает блок «Ускоритель» в HEAD)
