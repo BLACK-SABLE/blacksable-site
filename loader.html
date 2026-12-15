@@ -3,9 +3,12 @@
 (function () {
   if (window.__bsLoader) return;
   window.__bsLoader = true;
-  var REPO = 'UlyanaNechipor/blacksable-site';
+  var REPO = 'BLACK-SABLE/blacksable-site'; /* 15.12.2026: был UlyanaNechipor/blacksable-site (подрядчик) */
   var HOSTS = ['https://cdn.jsdelivr.net', 'https://gcore.jsdelivr.net', 'https://fastly.jsdelivr.net'];
   var picked = false;   // версия уже выбрана
+  /* 15.12.2026: проверка новой версии до выкладки — ?bsver=<коммит из BLACK-SABLE/blacksable-site>. Обычным посетителям не влияет */
+  var TEST = (location.search.match(/[?&]bsver=([0-9a-f]{7,40})/i) || [])[1];
+  if (TEST) { picked = true; load(TEST); return; }
 
   function load(ver) {
     window.__bsVersion = ver;                       // нужна и файлу остатков у партнёров
