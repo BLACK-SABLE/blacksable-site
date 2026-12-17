@@ -147,9 +147,9 @@
       .then(function (j) {
         var list = j && (j.products || j);
         var p = Array.isArray(list) ? list[0] : (list && (list[uid] || list[Object.keys(list)[0]]));
-        if (p) put(build(p));
+        put((p && build(p)) || fromDom());   // товара нет в каталоге → данные из карточки
       })
-      .catch(function () {});
+      .catch(function () { put(fromDom()); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
