@@ -2568,6 +2568,7 @@ try {
     return out;
   }
 
+  function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/[^\d.,]/g, '').replace(',', '.')); return isNaN(n) ? 0 : n; }
   function inStock(q) {
     if (q === '' || q === null || q === undefined) return true; // пустой остаток = без ограничения
     return parseFloat(q) > 0;
@@ -2587,7 +2588,7 @@ try {
       }
     }
 
-    var prices = eds.map(function (e) { return parseFloat(e.price || p.price); }).filter(function (v) { return v > 0; });
+    var prices = eds.map(function (e) { return num(e.price) || num(p.price); }).filter(function (v) { return v > 0; });
     if (!prices.length) return null;
     var low = Math.min.apply(null, prices), high = Math.max.apply(null, prices);
     var avail = eds.some(function (e) { return inStock(e.quantity); })
