@@ -1016,6 +1016,7 @@ try {
   // 15.12.2026: ссылка с ?editionuid=… (фид Яндекс Товаров, корзина, рассылки) открывает ИМЕННО эту модификацию.
   // Раньше страница цвета показывала свой цвет и «Оформить предзаказ», даже если в ссылке был другой цвет в наличии.
   // Цвет из ссылки со своей страницей → переходим на неё с той же ссылкой; без своей страницы → показываем его здесь.
+  var IS_BOT = /bot|crawl|spider|slurp|yandex|google|bing|headless|lighthouse|pagespeed|preview/i.test(navigator.userAgent || '') || navigator.webdriver === true;
   function fromLink() {
     var m = location.search.match(/[?&]editionuid=(\d+)/);
     if (!m || !P) return false;
@@ -1025,13 +1026,16 @@ try {
     if (AUTO || !P.colorKey || !ed[P.colorKey] || colorMatch(ed, PAGE_COLOR)) return false;
     var col = ed[P.colorKey];
     var own = COLORS.filter(function (c) { return sameVal(c.name, col) && normPath(c.url) !== curPath; })[0];
-    if (own) {
+    // 17.12.2026: цвет из ссылки показываем здесь сразу (наличие и кнопка верные с первой секунды).
+    // Людей затем переводим на страницу их цвета (там свои фото); роботов (Яндекс Товары и др.) не переводим —
+    // они проверяют наличие ровно по ссылке из фида и не должны видеть промежуточную страницу
+    PAGE_COLOR = col;
+    if (own && !IS_BOT) {
       log('цвет из ссылки «' + col + '» — на его страницу:', own.url);
       location.replace(own.url + location.search + location.hash);
       return true;
     }
-    log('цвет из ссылки «' + col + '» без своей страницы — показываем здесь');
-    PAGE_COLOR = col;
+    log('цвет из ссылки «' + col + '» — показываем здесь' + (own ? ' (робот, без перехода)' : ''));
     return false;
   }
 
