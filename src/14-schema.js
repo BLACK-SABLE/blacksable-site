@@ -96,13 +96,31 @@
     return data;
   }
 
-  function put(data) {
+  // Наличие в разметке = то, что видит покупатель на кнопке (страница может уточнять остаток по цвету и размеру)
+  function buttonState() {
+    var box = [].filter.call(document.querySelectorAll('.js-product'), function (b) { return b.offsetParent !== null; })[0];
+    if (!box) return '';
+    var t = [].map.call(box.querySelectorAll('a, .t-btn'), function (a) { return a.textContent; }).join(' ');
+    if (/предзаказ/i.test(t)) return 'https://schema.org/PreOrder';
+    if (/добавить|в корзину|купить/i.test(t)) return 'https://schema.org/InStock';
+    return '';
+  }
+  function put(data, wait) {
     if (!data || document.querySelector('script[data-bs-schema]')) return;
+    wait = wait || 0;
+    var st = buttonState();
+    if (!st && wait < 15) { setTimeout(function () { put(data, wait + 1); }, 400); return; }
+    if (st && data.offers) data.offers.availability = st;
+    // кнопка могла переключиться после загрузки данных — сверяем ещё раз через 2 с
     var s = document.createElement('script');
     s.type = 'application/ld+json';
     s.setAttribute('data-bs-schema', '1');
     s.text = JSON.stringify(data);
     document.head.appendChild(s);
+    setTimeout(function () {
+      var st2 = buttonState();
+      if (st2 && data.offers && st2 !== data.offers.availability) { data.offers.availability = st2; s.text = JSON.stringify(data); }
+    }, 2000);
   }
 
   // Страницы со старой карточкой (блоки T760/T744, без товара в каталоге): данные из самой карточки
