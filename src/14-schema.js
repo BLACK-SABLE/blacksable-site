@@ -51,14 +51,16 @@
     if (typeof eds === 'string') { try { eds = JSON.parse(eds); } catch (e) { eds = []; } }
     if (!eds || !eds.length) eds = [{ price: p.price, quantity: p.quantity, sku: p.sku }];
 
-    var color = pageColor();
+    // цвет страницы берём, только если у товара есть модификации этого цвета
+    var color = pageColor(), matched = false;
     if (color && eds[0]) {
       var ck = Object.keys(eds[0]).filter(function (k) { return ['цвет', 'цвета', 'color'].indexOf(norm(k)) > -1; })[0];
       if (ck) {
         var f = eds.filter(function (e) { var c = norm(e[ck]), n = norm(color); return c === n || c.indexOf(n) === 0; });
-        if (f.length) eds = f;
+        if (f.length) { eds = f; matched = true; }
       }
     }
+    if (!matched) color = '';
 
     var prices = eds.map(function (e) { return num(e.price) || num(p.price); }).filter(function (v) { return v > 0; });
     if (!prices.length) return null;
@@ -103,10 +105,43 @@
     document.head.appendChild(s);
   }
 
+  // Страницы со старой карточкой (блоки T760/T744, без товара в каталоге): данные из самой карточки
+  function fromDom() {
+    var box = [].filter.call(document.querySelectorAll('.js-product'), function (b) { return b.offsetParent !== null; })[0];
+    if (!box) return null;
+    var price = num((box.querySelector('.js-product-price') || {}).textContent);
+    var nameEl = box.querySelector('.js-product-name');
+    if (!price || !nameEl) return null;
+    var btn = [].map.call(box.querySelectorAll('a, .t-btn'), function (a) { return a.textContent; }).join(' ');
+    var avail = /предзаказ/i.test(btn) ? 'https://schema.org/PreOrder'
+      : (/добавить|в корзину|купить/i.test(btn) ? 'https://schema.org/InStock' : '');
+    var imgs = [];
+    [].forEach.call(box.querySelectorAll('[data-original]'), function (i) {
+      var u = i.getAttribute('data-original'); if (u && imgs.indexOf(u) < 0 && imgs.length < 5) imgs.push(u);
+    });
+    var canon = document.querySelector('link[rel=canonical]');
+    var url = canon ? canon.href : location.origin + location.pathname;
+    var offer = { '@type': 'Offer', price: String(price), priceCurrency: 'RUB', url: url,
+      seller: { '@type': 'Organization', name: 'Black Sable', url: location.origin + '/' } };
+    if (avail) offer.availability = avail;
+    var data = { '@context': 'https://schema.org', '@type': 'Product', name: text(nameEl.innerHTML), url: url,
+      brand: { '@type': 'Brand', name: 'Black Sable' }, offers: offer };
+    var d = (document.querySelector('meta[name=description]') || {}).content;
+    if (d) data.description = d;
+    if (imgs.length) data.image = imgs;
+    var sku = box.querySelector('.js-product-sku');
+    if (sku && text(sku.innerHTML)) data.sku = text(sku.innerHTML).replace(/^артикул:?\s*/i, '');
+    return data;
+  }
+
   var tries = 0;
   function go() {
     var uid = productUid();
-    if (!uid) { if (++tries < 20) setTimeout(go, 400); return; }
+    if (!uid) {
+      if (++tries < 20) { setTimeout(go, 400); return; }
+      put(fromDom());
+      return;
+    }
     fetch('https://store.tildaapi.com/api/getproductsbyuid/', { method: 'POST', body: JSON.stringify({ productsuid: [uid], c: Date.now() }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
