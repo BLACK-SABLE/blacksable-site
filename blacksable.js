@@ -209,9 +209,20 @@ try {
     '@media screen and (max-width: ' + MOBILE_MAX_WIDTH + ') { .bs-sewn-note { font-size: 11px; } }' +
     // размеры, которые шьем, выглядят так же, как размеры в наличии
     '.bs-sewn .t-product__option-item { opacity: 1 !important; }' +
-    // тёмная тема: выбранный размер — белый квадрат с тёмной цифрой. text-fill нужен, потому что тема ставит color инлайном
-    'html.bsd .t-product__option-item_buttons.t-product__option-item_active { background-color: #ffffff !important; border-color: #ffffff !important; opacity: 1 !important; }' +
-    'html.bsd .t-product__option-item_buttons.t-product__option-item_active .t-product__option-title { color: #1a1a1a !important; -webkit-text-fill-color: #1a1a1a !important; opacity: 1 !important; }' +
+    // размеры: в наличии — яркая рамка и цифра, под заказ — тихие, выбранный — залит целиком.
+    // text-fill нужен, потому что тёмная тема ставит color инлайном. Наличие размера ведёт 04-colors.js (js-cs-size-out)
+    'html { --bs-ink: #1a1a1a; --bs-paper: #ffffff; --bs-line: #dcdcdc; --bs-mute: #8c8c8c; }' +
+    'html.bsd { --bs-ink: #ffffff; --bs-paper: #1a1a1a; --bs-line: #3a3a3a; --bs-mute: #8c8c8c; }' +
+    'html .cs-managed .t-product__option-item_buttons { opacity: 1 !important; border-color: var(--bs-ink) !important; }' +
+    'html .cs-managed .t-product__option-item_buttons .t-product__option-title { opacity: 1 !important; -webkit-text-fill-color: var(--bs-ink) !important; }' +
+    'html .cs-managed .t-product__option-item_buttons.js-cs-size-out { border-color: var(--bs-line) !important; }' +
+    'html .cs-managed .t-product__option-item_buttons.js-cs-size-out .t-product__option-title { -webkit-text-fill-color: var(--bs-mute) !important; }' +
+    'html.bsd .cs-managed .t-product__option-item_buttons.t-product__option-item_active, html .cs-managed .t-product__option-item_buttons.t-product__option-item_active { background-color: var(--bs-ink) !important; border-color: var(--bs-ink) !important; }' +
+    'html .cs-managed .t-product__option-item_buttons.t-product__option-item_active .t-product__option-title { -webkit-text-fill-color: var(--bs-paper) !important; }' +
+    // словами о выбранном размере, в той же строке
+    '.cs-managed .t-product__option-variants_buttons::after { align-self: center; margin-left: 6px; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 12px; line-height: 30px; white-space: nowrap; color: var(--bs-ink); }' +
+    '.cs-managed .t-product__option-variants_buttons:has(.t-product__option-item_active:not(.js-cs-size-out))::after { content: "в наличии"; }' +
+    '.cs-managed .t-product__option-variants_buttons:has(.t-product__option-item_active.js-cs-size-out)::after { content: "под заказ"; }' +
     // если свойство «Размер» снова станет списком (сбой каталога) — значение остаётся читаемым
     'html.bsd .t-product__option-select { -webkit-text-fill-color: #1a1a1a !important; }' +
     '.js-cl-subscribe *, .js-cl-preorder * { color: ' + TEXT_COLOR + ' !important; font-size: inherit !important; }' +
