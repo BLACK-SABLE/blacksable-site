@@ -224,7 +224,7 @@
   }
 
   // вид размеров одинаков на всех карточках. Простые карточки (один вариант) 04-colors.js не ведёт:
-  // там сами отмечаем, чего нет в наличии, и показываем единственный размер выбранным (Тильда его гасит при нуле)
+  // там сами отмечаем, чего нет в наличии, и если Тильда при нуле не выделила размер, выделяем тот, что стоит в списке
   function markSizes(opt) {
     addClass(opt, 'bs-size');
     if (opt.classList.contains('cs-managed')) return;
@@ -232,7 +232,12 @@
     items.forEach(function (l) {
       (l.classList.contains('t-product__option-item_disabled') ? addClass : removeClass)(l, 'js-cs-size-out');
     });
-    if (items.length === 1) addClass(items[0], 't-product__option-item_active');
+    if (opt.querySelector('.t-product__option-item_active')) return;
+    var cur = currentValue(opt);
+    items.forEach(function (l) {
+      var inp = l.querySelector('input');
+      if (items.length === 1 || (inp && cur && inp.value === cur)) addClass(l, 't-product__option-item_active');
+    });
   }
 
   // видна только «Размер»; скрытые характеристики выставляются так, чтобы в корзину попала верная комбинация
