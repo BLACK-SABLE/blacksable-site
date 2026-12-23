@@ -11,7 +11,7 @@ git rev-parse --short=12 HEAD > version.txt
 git add version.txt
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "Версия $(cat version.txt)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_015KkesFEdxhFMSPe2pVVquH"
 git push -q origin main
 echo "Выпущена версия $(cat version.txt)"
