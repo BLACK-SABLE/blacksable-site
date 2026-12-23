@@ -210,7 +210,7 @@ try {
     // размеры, которые шьем, выглядят так же, как размеры в наличии
     '.bs-sewn .t-product__option-item { opacity: 1 !important; }' +
     // тёмная тема: выбранный размер — белый квадрат с тёмной цифрой. text-fill нужен, потому что тема ставит color инлайном
-    'html.bsd .t-product__option-item_buttons.t-product__option-item_active { background-color: #ffffff !important; border-color: #ffffff !important; }' +
+    'html.bsd .t-product__option-item_buttons.t-product__option-item_active { background-color: #ffffff !important; border-color: #ffffff !important; opacity: 1 !important; }' +
     'html.bsd .t-product__option-item_buttons.t-product__option-item_active .t-product__option-title { color: #1a1a1a !important; -webkit-text-fill-color: #1a1a1a !important; }' +
     // если свойство «Размер» снова станет списком (сбой каталога) — значение остаётся читаемым
     'html.bsd .t-product__option-select { -webkit-text-fill-color: #1a1a1a !important; }' +
