@@ -154,7 +154,7 @@ try {
   // Выключить: ORDER_SEWN = false.
   var ORDER_SEWN = true;
   var SEWN_TERM = '3–5 недель';
-  var SEWN_NOTE = 'Изготовим за 3–5 недель';
+  var SEWN_NOTE = '';   // строка под кнопкой; пусто — не показываем (решение 23.12.2026), срок виден в корзине
   var NOT_SEWN_PATH = /^\/item_m_|vyaz|pompon|cashemira_\w*_?bs_fhk|angliyskaya_rezinka|boyark/i;
   var NOT_SEWN_NAME = /вязан|помпон|боярк|пайетк|люрекс|бриошь|английская резинка|star[\s\S]*silver shine/i;
   var NOT_SEWN_SKU = /^BS-(FHK|FHB-|FHST-SS|47CC|005CV|2401[67])/i;
@@ -561,7 +561,7 @@ try {
     var note = box.querySelector('.bs-sewn-note');
     if (box.classList.contains('bs-sewn') !== on) box.classList.toggle('bs-sewn', on);
     if (!on) { if (note) note.remove(); return; }
-    if (note) return;
+    if (note || !SEWN_NOTE) return;
     var btn = findBuyBtn(box);
     var wrap = btn && (btn.closest('[class*="btns-wrapper"], [class*="btn-wrapper"]') || btn.parentNode);
     if (!wrap) return;
@@ -2798,7 +2798,7 @@ try {
 } catch (e) { if (window.console) console.warn('[blacksable] 14-schema:', e); }
 
 try {
-/* 15-size-guide.js — 23.12.2026. «Как выбрать размер»: ссылка рядом с размером на карточке /item_ и окно с подсказкой.
+/* 15-size-guide.js — 23.12.2026. «Как выбрать размер»: знак вопроса после слова «Размер» на карточке /item_ и окно с подсказкой.
    Текст зависит от вещи: женская одежда с размерами, One Size, мужская одежда, головные уборы, перчатки, мюли.
    Таблица — мерки тела по обычной российской сетке, не размеры изделия. У шарфов и повязок ссылки нет.
    Отключить: убрать этот файл и выпустить версию (sh tools/release.sh). */
@@ -2820,10 +2820,10 @@ try {
 
   var css = document.createElement('style');
   css.textContent =
-    '.bs-sg-link { display: inline-block; margin: 0 0 0 16px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }' +
-    '.bs-sg-row { font-family: "Avenir", "Avenir Next", sans-serif; font-size: 14px; line-height: 1.4; margin-bottom: 14px; }' +
-    '.bs-sg-row .bs-sg-link { margin-left: 0; }' +
-    '.bs-sg-title { display: inline-block !important; }' +
+    '.bs-sg-link { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 15px; height: 15px; margin: 0 0 0 7px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; cursor: pointer; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 10px; line-height: 1; font-weight: 400; color: inherit; vertical-align: middle; }' +
+    '.bs-sg-link::after { content: ""; position: absolute; inset: -13px; }' +      // удобная зона нажатия на телефоне
+    '.bs-sg-row { font-family: "Avenir", "Avenir Next", sans-serif; font-size: 12px; line-height: 1.4; margin-bottom: 14px; }' +
+    '.bs-sg-title { display: inline-block !important; vertical-align: middle; }' +
     '.bs-sg { box-sizing: border-box; width: 560px; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: 32px; border: 0; border-radius: 0; overflow: auto; overscroll-behavior: contain; background: #ffffff; color: #1a1a1a; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 14px; line-height: 1.5; font-weight: 400; text-align: left; }' +
     '.bs-sg::backdrop { background: rgba(0,0,0,.45); }' +
     '.bs-sg h2, .bs-sg p, .bs-sg th, .bs-sg td, .bs-sg a, .bs-sg button { font: inherit; color: inherit; letter-spacing: 0; text-transform: none; }' +
@@ -2884,16 +2884,18 @@ try {
     });
     return t;
   }
-  var SEW = 'Если размер не подходит, сошьем вещь по вашим меркам за 3–5 недель.';
+  var WRITE = 'Напишите нам результат, и мы подскажем размер.';
   var TEXT = {
-    women: ['Грудь измерьте по самым выступающим точкам, талию — в самом узком месте, бедра — в самом широком. Лента лежит свободно, без натяжения.',
-      'В таблице мерки тела в сантиметрах, а не размеры изделия. Для верхней одежды главное — обхват груди. Между двумя размерами выбирайте больший.'],
-    one: ['Эта модель выпускается в одном размере, One Size. Она может подойти и на ваш размер, и на соседние: все зависит от параметров и от того, как вы любите носить вещи.'],
-    men: ['Измерьте обхват груди по самым выступающим точкам, лента лежит свободно. Половина этой мерки — ваш российский размер: при обхвате 104 см это 52.',
-      'Часть моделей отшита по итальянской размерной сетке. Напишите нам свои мерки, и мы подскажем размер.'],
-    head: ['Измерьте обхват головы: лента проходит над бровями и по самой выступающей точке затылка. Напишите нам результат, и мы подскажем размер.'],
-    hands: ['Измерьте обхват ладони в самом широком месте, без большого пальца. Напишите нам результат, и мы подскажем размер.'],
-    shoes: ['Измерьте длину стопы от пятки до самого длинного пальца. Напишите нам результат, и мы подскажем размер.']
+    women: ['В таблице объемы указаны в сантиметрах.',
+      'Грудь и бедра измеряйте по самым выступающим точкам, талию — по самой узкой линии.',
+      'Если вы между двумя размерами, выбирайте больший.'],
+    one: ['Модель представлена в одном размере — One Size.',
+      'Посадка зависит от ваших параметров и от того, как вы любите носить вещи.'],
+    men: ['Российский размер равен половине обхвата груди: 104 см — это 52.',
+      'Часть моделей представлена в итальянских размерах. Мы поможем подобрать ваш.'],
+    head: ['Измерьте обхват головы над бровями и по самой выступающей точке затылка.', WRITE],
+    hands: ['Измерьте обхват ладони в самом широком месте, без большого пальца.', WRITE],
+    shoes: ['Измерьте длину стопы от пятки до самого длинного пальца.', WRITE]
   };
 
   var dlg = null;
@@ -2909,8 +2911,7 @@ try {
     TEXT[k].forEach(function (t) { dlg.appendChild(el('p', t)); });
     var m = document.querySelector('.bs-model');
     if (m && (k === 'women' || k === 'one' || k === 'men')) dlg.appendChild(el('p', norm(m.textContent).replace(/\.?$/, '.')));
-    if (k === 'women' || k === 'one') dlg.appendChild(el('p', SEW));
-    var p = el('p'), a = el('a', 'Задать вопрос о размере');
+    var p = el('p'), a = el('a', 'Задать вопрос');
     a.href = ASK; a.target = '_blank'; a.rel = 'noopener';
     p.appendChild(a); dlg.appendChild(p);
     dlg.addEventListener('click', function (e) {          // клик мимо окна закрывает его
@@ -2929,8 +2930,10 @@ try {
     if (!box || box.querySelector('.bs-sg-link')) return;
     var opt = sizeOption(box), list = sizes(opt), k = kind(box, list);
     if (!k) return;
-    var b = el('button', LINK, 'bs-sg-link');
+    var b = el('button', '?', 'bs-sg-link');
     b.type = 'button';
+    b.title = LINK;
+    b.setAttribute('aria-label', LINK);
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
       var o = sizeOption(box), s = o && o.querySelector('select');
@@ -2941,13 +2944,12 @@ try {
       var t = opt.querySelector('.js-product-edition-option-name');
       t.classList.add('bs-sg-title');
       t.parentNode.insertBefore(b, t.nextSibling);
-      b.style.fontSize = getComputedStyle(t).fontSize;
-      b.style.fontFamily = getComputedStyle(t).fontFamily;
       return;
     }
     var w = box.querySelector('.js-product-controls-wrapper') || box.querySelector('[class*="btns-wrapper"], [class*="btn-wrapper"]');
     if (!w) return;
     var row = el('div', '', 'bs-sg-row');
+    row.appendChild(el('span', 'Размер'));
     row.appendChild(b);
     w.parentNode.insertBefore(row, w);
   }

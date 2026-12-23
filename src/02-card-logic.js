@@ -18,7 +18,7 @@
   // Выключить: ORDER_SEWN = false.
   var ORDER_SEWN = true;
   var SEWN_TERM = '3–5 недель';
-  var SEWN_NOTE = 'Изготовим за 3–5 недель';
+  var SEWN_NOTE = '';   // строка под кнопкой; пусто — не показываем (решение 23.12.2026), срок виден в корзине
   var NOT_SEWN_PATH = /^\/item_m_|vyaz|pompon|cashemira_\w*_?bs_fhk|angliyskaya_rezinka|boyark/i;
   var NOT_SEWN_NAME = /вязан|помпон|боярк|пайетк|люрекс|бриошь|английская резинка|star[\s\S]*silver shine/i;
   var NOT_SEWN_SKU = /^BS-(FHK|FHB-|FHST-SS|47CC|005CV|2401[67])/i;
@@ -425,7 +425,7 @@
     var note = box.querySelector('.bs-sewn-note');
     if (box.classList.contains('bs-sewn') !== on) box.classList.toggle('bs-sewn', on);
     if (!on) { if (note) note.remove(); return; }
-    if (note) return;
+    if (note || !SEWN_NOTE) return;
     var btn = findBuyBtn(box);
     var wrap = btn && (btn.closest('[class*="btns-wrapper"], [class*="btn-wrapper"]') || btn.parentNode);
     if (!wrap) return;
