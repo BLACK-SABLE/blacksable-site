@@ -1,4 +1,4 @@
-/* ===== Типограф: висячие предлоги и союзы ===== */
+/* ===== Типограф: висячие предлоги, союзы и имена брендов ===== */
 (function () {
   if (window.__typoInit) return;
   window.__typoInit = true;
@@ -16,6 +16,9 @@
   // число не отрывается от следующего слова или знака (12 см, 295 000 р., 25 %)
   var RE_NUM = /(\d) (?=[\dА-Яа-яЁёA-Za-z%₽$€№])/g;
 
+  // имена брендов не разрываются между строками
+  var RE_NAMES = /(Loro|Black) (?=(?:Piana|Sable)(?![A-Za-z]))/gi;
+
   // где ничего не трогаем: служебные теги, поля ввода, кнопки (их текст меняют другие скрипты),
   // корзина, выбор характеристик и любой элемент, которому вы дадите класс no-typo
   var SKIP_TAGS = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|SELECT|OPTION|BUTTON|CODE|PRE|SVG|IFRAME|TEMPLATE)$/;
@@ -32,7 +35,8 @@
     return out
       .replace(RE_PARTICLE, '$1' + NBSP + '$2')
       .replace(RE_DASH, '$1' + NBSP + '$2')
-      .replace(RE_NUM, '$1' + NBSP);
+      .replace(RE_NUM, '$1' + NBSP)
+      .replace(RE_NAMES, '$1' + NBSP);
   }
 
   function skip(el) {
