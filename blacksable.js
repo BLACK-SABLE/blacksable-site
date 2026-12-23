@@ -839,7 +839,9 @@ try {
       { name: 'Бордо',       url: '/item_acc_w_shapka_ushanka_iz_cashemira_bordo_bs_fhk_eb' },
       { name: 'Мокко',       url: '/item_acc_w_shapka_ushanka_iz_cashemira_mocco_bs_fhk_eb' },
       { name: 'Трюфель',     url: '/item_acc_w_shapka_ushanka_iz_cashemira_truffle_bs_fhk_eb' },
-      { name: 'Орех',        url: '/item_acc_w_shapka_ushanka_iz_cashemira_nut_bs_fhk_eb' }
+      { name: 'Орех',        url: '/item_acc_w_shapka_ushanka_iz_cashemira_nut_bs_fhk_eb' },
+      { name: 'Лиловый', url: '/item_acc_w_shapka_ushanka_iz_cashemira_lilac_bs_fhk_eb' },
+      { name: 'Черный', url: '/item_acc_w_shapka_ushanka_iz_cashemira_black_bs_fhk_eb' }
     ]},
     { product: 'Шапка-ушанка Modern BS-MHMP-EB', colors: [
       { name: 'Бежевый', url: '/item_acc_m_beige_shapka_ushanka_modern_iz_mexa_sobolya_enigma_black_bs_mhmp_eb' },
@@ -858,7 +860,9 @@ try {
       { name: 'Орех',        url: '/item_acc_w__shapka_angliyskaya_rezinka_nut' },
       { name: 'Пудра',       url: '/item_acc_w__shapka_angliyskaya_rezinka_pudra' },
       { name: 'Тёмно-синий', url: '/item_acc_w__shapka_angliyskaya_rezinka_temno_siniy' },
-      { name: 'Шоколад',     url: '/item_acc_w__shapka_angliyskaya_rezinka_chocolate' }
+      { name: 'Шоколад',     url: '/item_acc_w__shapka_angliyskaya_rezinka_chocolate' },
+      { name: 'Сливочный', url: '/item_acc_w__shapka_angliyskaya_rezinka_slivochniy' },
+      { name: 'Тауп', url: '/item_acc_w__shapka_angliyskaya_rezinka_taup' }
     ]},
     { product: 'Шапка Stormy BS-FHSM', colors: [
       { name: 'Оливковый', url: '/item_acc_w_olive_shapka_stormy_s_mexom_sobolya_bs_fhsm' },
@@ -878,7 +882,9 @@ try {
       { name: 'Серый',           url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_seriy' },
       { name: 'Тёмно-синий',     url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_temno_siniy' },
       { name: 'Черный',          url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_chorny' },
-      { name: 'Шоколад',         url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_shokolad' }
+      { name: 'Шоколад',         url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_shokolad' },
+      { name: 'Сливочный', url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_slivochniy' },
+      { name: 'Тауп', url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_taup' }
     ]},
     { product: 'Шапка «Коса» со съёмным помпоном BS-24017', colors: [
       { name: 'Молочный шоколад', url: '/item_acc_w__shapka_kosa_s_pomponom_bs_24017_milk_chocolate' },
@@ -897,8 +903,9 @@ try {
       { name: 'Черный',  url: '/item_acc_w__shapka_payetki_s_pomponom_bs_47cc15_black' }
     ]},
     { product: 'Куртка двусторонняя Rain BS-FWRN-EB', colors: [
-      // каждый цвет — отдельный товар в Тильде; голубая страница намеренно не в списке
-      { name: 'Титан',   url: '/item_w_reversible_jacket_rain_s_mexom_sobolya_enigma_black__grey_bs_fwrn-eb' },
+      // каждый цвет — отдельный товар в Тильде. «Титан» — серо-голубая куртка (подтвердил владелец 23.12.2026)
+      { name: 'Титан',   url: '/item_w_reversible_jacket_rain_s_mexom_sobolya_enigma_black_blue_bs_fwrn-eb' },
+      { name: 'Бежевый', url: '/item_w_reversible_jacket_rain_s_mexom_sobolya_enigma_black__grey_bs_fwrn-eb' },
       { name: 'Трюфель', url: '/item_w_reversible_jacket_rain_s_mehom_sobolya_brown_bs_fwrn-eb' }
     ]},
     // ---- модели, у которых каждый цвет — отдельный товар в Тильде ----
@@ -918,7 +925,8 @@ try {
     ]},
     { product: 'Парка Nicole BS-FWHP', colors: [
       { name: 'Бежевый',    url: '/item_w_parka_nicole_s_mexom_sobolya_enigma_black_bs_fwhp_eb' },
-      { name: 'Коричневый', url: '/item_w_parka_nicole_iz_cashemire_i_mexa_sobolya_enigma_black_bs_fwhpc_eb' }
+      { name: 'Коричневый', url: '/item_w_parka_nicole_iz_cashemire_i_mexa_sobolya_enigma_black_bs_fwhpc_eb' },
+      { name: 'Серый', url: '/item_w_parka_nicole_s_mexom_sobolya_enigma_black_grey_bs_fwhp_eb' }
     ]},
     { product: 'Куртка двусторонняя BS-FWDSJ', colors: [
       { name: 'Тёмно-синий', url: '/item_w_reversible_jacket_iz_cashemire_i_mexa_sobolya_enigma_black_bs_fwdsj_eb' },
@@ -971,6 +979,40 @@ try {
     { product: 'Пальто Monica BS-FWCC-EB', colors: [
       { name: 'Синий',      url: '/item_w_palto_monica_iz_cashmere_i_mexa_sobolya_enigma_black_blue_bs_fwcc-eb' },
       { name: 'Коричневый', url: '/item_w_palto_monica_iz_cashmere_i_mexa_sobolya_enigma_black_brown_bs_fwcc-eb' }
+    ]},
+    { product: 'Шапка-ушанка вязаная Polar Bloom BS-FHK-PB', colors: [
+      { name: 'Тауп', url: '/item_acc_w_shapka_ushanka_iz_cashemira_bs-fhk-pb' },
+      { name: 'Мокко', url: '/item_acc_w_shapka_ushanka_iz_cashemira_mocco_bs_fhk_pb' }
+    ]},
+    { product: 'Шапка-ушанка вязаная Mystery Grey BS-FHK-MG', colors: [
+      { name: 'Тауп', url: '/item_acc_w_shapka_ushanka_iz_cashemira_taup_bs_fhk_mg' }
+    ]},
+    { product: 'Шапка-ушанка вязаная Sand BS-FHK-S', colors: [
+      { name: 'Золотистый', url: '/item_acc_w_shapka_ushanka_iz_cashemira_gold_bs_fhk_s' }
+    ]},
+    { product: 'Варежки вязаные Enigma Black BS-ACSKV-EB', colors: [
+      { name: 'Бордо', url: '/item_acc_w_varezhki_vyazanye_bordo_bs_acskv_eb' },
+      { name: 'Орех', url: '/item_acc_w_varezhki_vyazanye_nut_bs_acskv_eb' },
+      { name: 'Темно-серый', url: '/item_acc_w_varezhki_vyazanye_dark_grey_bs_acskv_eb' },
+      { name: 'Лиловый', url: '/item_acc_w_varezhki_vyazanye_lilac_bs_acskv_eb' },
+      { name: 'Горький шоколад', url: '/item_acc_w_varezhki_vyazanye_gorky_shokolad_bs_acskv_eb' }
+    ]},
+    { product: 'Варежки вязаные Graphite BS-ACSKV-G', colors: [
+      { name: 'Кэмэл', url: '/item_acc_w_varezhki_vyazanye_camel_bs_acskv_g' },
+      { name: 'Карамель', url: '/item_acc_w_varezhki_vyazanye_karamel_bs_acskv_g' }
+    ]},
+    { product: 'Варежки вязаные Desert Rose BS-ACSKV-DR', colors: [
+      { name: 'Золотистый', url: '/item_acc_w_varezhki_vyazanye_gold_bs_acskv_dr' },
+      { name: 'Перламутровый', url: '/item_acc_w_varezhki_vyazanye_perl_bs_acskv_dr' }
+    ]},
+    { product: 'Варежки вязаные Mystery Grey BS-ACSKV-MG', colors: [
+      { name: 'Тауп', url: '/item_acc_w_varezhki_vyazanye_taup_bs_acskv_mg' }
+    ]},
+    { product: 'Варежки вязаные Polar Bloom BS-ACSKV-PB', colors: [
+      { name: 'Мокко', url: '/item_acc_w_varezhki_vyazanye_mocco_bs_acskv_pb' }
+    ]},
+    { product: 'Варежки вязаные Silver Shine BS-ACSKV-SS', colors: [
+      { name: 'Черный', url: '/item_acc_w_varezhki_vyazanye_black_bs_acskv_ss' }
     ]}
   ];
   window.__bsColorGroups = GROUPS;   // этим же списком пользуется каталог (карточки каждого цвета)
