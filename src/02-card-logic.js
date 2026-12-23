@@ -12,6 +12,16 @@
   var PREORDER_TEXT = 'Оформить предзаказ';         // нет в наличии вообще ни одного размера
   var PREORDER_WHEN_ALL_SOLD_OUT = true;            // false: везде показывать SUBSCRIBE_TEXT
   var POPUP_HASH = '#popup:myform';
+
+  // 23.12.2026: вещи, которые шьем под заказ, продаются обычной кнопкой «Добавить в заказ» и кладутся в корзину
+  // со строкой о сроке. Исключения (кнопка «Оформить предзаказ», как раньше): мужская одежда и вязаные вещи.
+  // Выключить: ORDER_SEWN = false.
+  var ORDER_SEWN = true;
+  var SEWN_TERM = '3–5 недель';
+  var SEWN_NOTE = 'Изготовим за 3–5 недель';
+  var NOT_SEWN_PATH = /^\/item_m_|vyaz|pompon|cashemira_\w*_?bs_fhk|angliyskaya_rezinka|boyark/i;
+  var NOT_SEWN_NAME = /вязан|помпон|боярк|пайетк|люрекс|бриошь|английская резинка|star[\s\S]*silver shine/i;
+  var NOT_SEWN_SKU = /^BS-(FHK|FHB-|FHST-SS|47CC|005CV|2401[67])/i;
   var OLD_TEXTS = ['отправить заказ', 'отправить']; // тексты, которые заменяем на BTN_TEXT
   var FIELD_SEL = 'input[name="product_preorder"], input[name="Предзаказ"]';
 
@@ -58,6 +68,11 @@
     'a.t-btn.js-cl-preorder, .t-btn.js-cl-preorder, .js-cl-preorder {' +
       'background-color: var(--cl-bg, transparent) !important; ' + common +
     '}' +
+    '.bs-sewn-note { margin-top: 10px; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 14px; line-height: 1.4; font-weight: 400; color: #1a1a1a; }' +
+    'html.bsd .bs-sewn-note { color: #e6e4e0; }' +
+    '@media screen and (max-width: ' + MOBILE_MAX_WIDTH + ') { .bs-sewn-note { font-size: 11px; } }' +
+    // размеры, которые шьем, выглядят так же, как размеры в наличии
+    '.bs-sewn .t-product__option-item { opacity: 1 !important; }' +
     '.js-cl-subscribe *, .js-cl-preorder * { color: ' + TEXT_COLOR + ' !important; font-size: inherit !important; }' +
     '@media screen and (max-width: ' + MOBILE_MAX_WIDTH + ') {' +
       // те же селекторы, что у правила 14px выше, иначе оно перебивает мобильный размер
@@ -350,6 +365,21 @@
 
     var soldOut = info.selectedOut || boxSold || clsSold || textSold || invSold;
 
+    var sewn = soldOut && canSew(box);
+    sewnNote(box, sewn);
+    if (sewn) {
+      addClass(btn, 'js-cl-sewn');
+      removeClass(btn, 'js-cl-subscribe');
+      removeClass(btn, 'js-cl-preorder');
+      removeClass(btn, 't-btn_disabled');
+      paint(btn, null);
+      btn.style.setProperty('opacity', '1', 'important');
+      btn.style.setProperty('pointer-events', 'auto', 'important');
+      setText(textEl, BTN_TEXT);
+      return;
+    }
+    if (btn.classList.contains('js-cl-sewn')) { removeClass(btn, 'js-cl-sewn'); paint(btn, null); }
+
     if (soldOut) {
       // «предзаказ» только если недоступны все размеры (или у товара нет размеров вообще)
       var allOut = info.total > 0 ? info.out === info.total : true;
@@ -371,6 +401,62 @@
     }
   }
 
+  // ===== ВЕЩИ ПОД ЗАКАЗ: ОБЫЧНАЯ КНОПКА И КОРЗИНА =====
+  function clean(s) { return (s || '').replace(/[\s\u00a0]+/g, ' ').trim(); }
+  function textOf(box, sel) { var e = box.querySelector(sel); return e ? clean(e.textContent) : ''; }
+  function rowOf(box, label) {
+    var e = box.querySelector('.js-product-name');
+    var m = e && (e.innerText || '').replace(/\u00a0/g, ' ').match(new RegExp(label + ':\\s*([^\\n]+(?:\\n(?!\\s*\\n)[^\\n:]+)?)', 'i'));
+    return m ? clean(m[1]) : '';
+  }
+  function sewnPrice(box) {
+    var e = box.querySelector('.js-product-price');
+    return e ? parseFloat(e.textContent.replace(/[^\d.,]/g, '').replace(',', '.')) || 0 : 0;
+  }
+  function canSew(box) {
+    if (!ORDER_SEWN || !/^\/item_/i.test(location.pathname) || NOT_SEWN_PATH.test(location.pathname)) return false;
+    if (!(sewnPrice(box) > 0) || typeof window.tcart__addProduct !== 'function') return false;
+    var btn = findBuyBtn(box);
+    var d = (window.__tildaProductsData || {})[box.getAttribute('data-product-gen-uid')] || {};
+    var name = [textOf(box, '.js-product-name'), nameFromHref(btn ? btn.getAttribute('href') : ''), d.title || '', document.title].join(' ');
+    return !NOT_SEWN_NAME.test(name) && !NOT_SEWN_SKU.test(textOf(box, '.js-product-sku') || d.sku || '');
+  }
+  function sewnNote(box, on) {
+    var note = box.querySelector('.bs-sewn-note');
+    if (box.classList.contains('bs-sewn') !== on) box.classList.toggle('bs-sewn', on);
+    if (!on) { if (note) note.remove(); return; }
+    if (note) return;
+    var btn = findBuyBtn(box);
+    var wrap = btn && (btn.closest('[class*="btns-wrapper"], [class*="btn-wrapper"]') || btn.parentNode);
+    if (!wrap) return;
+    note = document.createElement('div');
+    note.className = 'bs-sewn-note';
+    note.textContent = SEWN_NOTE;
+    wrap.parentNode.insertBefore(note, wrap.nextSibling);
+  }
+  function addSewn(btn) {
+    var box = btn.closest(CONTAINER_SEL);
+    if (!box) return;
+    var name = nameFromHref(btn.getAttribute('href') || '') || rowOf(box, 'Наименование') || clean(document.title);
+    var cur = document.querySelector('.js-color-links .js-color-current');
+    var color = cur ? clean(cur.textContent) : rowOf(box, 'Цвет');
+    var size = sizeInfo(box).size;
+    var opts = [];
+    if (size) opts.push({ option: 'Размер', variant: size, price: 0 });
+    if (color) opts.push({ option: 'Цвет', variant: color, price: 0 });
+    opts.push({ option: 'Изготовление', variant: SEWN_TERM, price: 0 });
+    var img = box.querySelector('[data-original]') || document.querySelector('meta[property="og:image"]');
+    var rec = box.closest('.r');
+    // без uid: остатка у вещи нет, а с uid Тильда не дала бы положить ее в корзину
+    window.tcart__addProduct({
+      name: name, price: sewnPrice(box), quantity: 1, options: opts,
+      sku: textOf(box, '.js-product-sku'),
+      img: img ? (img.getAttribute('data-original') || img.getAttribute('content') || '') : '',
+      url: location.origin + location.pathname,
+      recid: rec ? rec.id.replace('rec', '') : ''
+    });
+  }
+
   // ===== ОСНОВНОЙ ЦИКЛ =====
   function run() {
     try {
@@ -389,11 +475,18 @@
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
-    var b = t.closest('.js-cl-subscribe, .js-cl-preorder');
+    var b = t.closest('.js-cl-subscribe, .js-cl-preorder, .js-cl-sewn');
     if (!b) return;
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();
+    if (b.classList.contains('js-cl-sewn')) {
+      if (b.getAttribute('data-bs-wait')) return;   // двойной клик не кладет вещь дважды
+      b.setAttribute('data-bs-wait', '1');
+      setTimeout(function () { b.removeAttribute('data-bs-wait'); }, 1000);
+      addSewn(b);
+      return;
+    }
     openForm(b);
   }, true);
 

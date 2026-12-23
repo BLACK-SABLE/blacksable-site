@@ -100,6 +100,7 @@
   function buttonState() {
     var box = [].filter.call(document.querySelectorAll('.js-product'), function (b) { return b.offsetParent !== null; })[0];
     if (!box) return '';
+    if (box.querySelector('.js-cl-sewn')) return 'https://schema.org/PreOrder';   // шьем под заказ: для поисковиков это не наличие
     var t = [].map.call(box.querySelectorAll('a, .t-btn'), function (a) { return a.textContent; }).join(' ');
     if (/предзаказ/i.test(t)) return 'https://schema.org/PreOrder';
     if (/добавить|в корзину|купить/i.test(t)) return 'https://schema.org/InStock';
