@@ -222,7 +222,8 @@ try {
     // словами о выбранном размере, в той же строке
     '.bs-size .t-product__option-variants_buttons::after { display: block !important; position: static !important; width: auto !important; height: 30px !important; border: 0 !important; background: none !important; transform: none !important; margin-top: 0 !important; padding: 0 !important; align-self: flex-start; margin-left: 6px; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 12px; line-height: 30px; white-space: nowrap; color: var(--bs-ink); }' +
     '.bs-size .t-product__option-variants_buttons:has(.t-product__option-item_active:not(.js-cs-size-out))::after { content: "в наличии"; }' +
-    '.bs-size .t-product__option-variants_buttons:has(.t-product__option-item_active.js-cs-size-out)::after { content: "под заказ"; }' +
+    '.bs-size .t-product__option-variants_buttons:has(.t-product__option-item_active.js-cs-size-out)::after { content: "предзаказ"; }' +
+    '.bs-sewn .bs-size .t-product__option-variants_buttons:has(.t-product__option-item_active.js-cs-size-out)::after { content: "под заказ"; }' +
     // если свойство «Размер» снова станет списком (сбой каталога) — значение остаётся читаемым
     'html.bsd .t-product__option-select { -webkit-text-fill-color: #1a1a1a !important; }' +
     '.js-cl-subscribe *, .js-cl-preorder * { color: ' + TEXT_COLOR + ' !important; font-size: inherit !important; }' +
