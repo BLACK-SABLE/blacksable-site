@@ -56,7 +56,8 @@
       { name: 'Персиковый',      url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_persik' },
       { name: 'Серый',           url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_seriy' },
       { name: 'Тёмно-синий',     url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_temno_siniy' },
-      { name: 'Черный',          url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_chorny' }
+      { name: 'Черный',          url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_chorny' },
+      { name: 'Шоколад',         url: '/item_acc_w__shapka_mona_s_pomponom_bs_24016_shokolad' }
     ]},
     { product: 'Шапка «Коса» со съёмным помпоном BS-24017', colors: [
       { name: 'Молочный шоколад', url: '/item_acc_w__shapka_kosa_s_pomponom_bs_24017_milk_chocolate' },
@@ -133,6 +134,9 @@
     { product: 'Шапка-ушанка Star BS-FHST', colors: [
       { name: 'Букле', url: '/item_acc_w_beige_shapka_ushanka_s_mexom_sobolya_bs_fhst' },
       { name: 'Синий', url: '/item_acc_w_blue_shapka_ushanka_s_mexom_sobolya_bs_fhst' }
+    ]},
+    { product: 'Шапка-ушанка Star Desert Rose BS-FHST-DR', colors: [
+      { name: 'Молочный', url: '/item_acc_w_shapka_ushanka_star_desert_rose_bs_fhst_dr' }
     ]},
     { product: 'Шапка-ушанка из кашемира Desert Rose BS-FHK-DR', colors: [
       { name: 'Золотистый',    url: '/item_acc_w_shapka_ushanka_iz_cashemira_gold_bs-fhk-dr' },

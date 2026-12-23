@@ -8,7 +8,7 @@
   if (/^\/(item|test_item)/i.test(location.pathname)) return;
 
   var DEBUG = /[?&]colordebug=1/.test(location.search);
-  function dataFile() { return '/gh/UlyanaNechipor/blacksable-site@' + (window.__bsVersion || 'main') + '/data/catalog-colors.json'; }
+  function dataFile() { return '/gh/BLACK-SABLE/blacksable-site@' + (window.__bsVersion || 'main') + '/data/catalog-colors.json'; }
   var HOSTS = ['https://cdn.jsdelivr.net', 'https://fastly.jsdelivr.net', 'https://gcore.jsdelivr.net'];
   var CARD_SEL = '.t-store__card';
 
