@@ -2820,7 +2820,7 @@ try {
 
   var css = document.createElement('style');
   css.textContent =
-    '.bs-sg-link { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 15px; height: 15px; margin: 0 0 0 7px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; cursor: pointer; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 10px; line-height: 1; font-weight: 400; color: inherit; vertical-align: middle; }' +
+    '.bs-sg-link { position: relative; top: -1px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 15px; height: 15px; margin: 0 0 0 7px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; cursor: pointer; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 10px; line-height: 1; font-weight: 400; color: inherit; vertical-align: middle; }' +
     '.bs-sg-link::after { content: ""; position: absolute; inset: -14px -14px -4px; }' +      // удобная зона нажатия на телефоне
     '.bs-sg-row { font-family: "Avenir", "Avenir Next", sans-serif; font-size: 12px; line-height: 1.4; margin-bottom: 14px; }' +
     '.bs-sg-title { display: inline-block !important; vertical-align: middle; }' +
