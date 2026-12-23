@@ -84,7 +84,7 @@
     'html.bsd .cs-managed .t-product__option-item_buttons.t-product__option-item_active, html .cs-managed .t-product__option-item_buttons.t-product__option-item_active { background-color: var(--bs-ink) !important; border-color: var(--bs-ink) !important; }' +
     'html .cs-managed .t-product__option-item_buttons.t-product__option-item_active .t-product__option-title { -webkit-text-fill-color: var(--bs-paper) !important; }' +
     // словами о выбранном размере, в той же строке
-    '.cs-managed .t-product__option-variants_buttons::after { display: block !important; position: static !important; align-self: flex-start; margin-left: 6px; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 12px; line-height: 30px; white-space: nowrap; color: var(--bs-ink); }' +
+    '.cs-managed .t-product__option-variants_buttons::after { display: block !important; position: static !important; width: auto !important; height: 30px !important; border: 0 !important; background: none !important; transform: none !important; margin-top: 0 !important; padding: 0 !important; align-self: flex-start; margin-left: 6px; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 12px; line-height: 30px; white-space: nowrap; color: var(--bs-ink); }' +
     '.cs-managed .t-product__option-variants_buttons:has(.t-product__option-item_active:not(.js-cs-size-out))::after { content: "в наличии"; }' +
     '.cs-managed .t-product__option-variants_buttons:has(.t-product__option-item_active.js-cs-size-out)::after { content: "под заказ"; }' +
     // если свойство «Размер» снова станет списком (сбой каталога) — значение остаётся читаемым
