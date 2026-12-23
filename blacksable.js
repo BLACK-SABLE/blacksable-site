@@ -204,7 +204,7 @@ try {
     'a.t-btn.js-cl-preorder, .t-btn.js-cl-preorder, .js-cl-preorder {' +
       'background-color: var(--cl-bg, transparent) !important; ' + common +
     '}' +
-    '.bs-sewn-note { margin-top: 10px; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 14px; line-height: 1.4; font-weight: 400; color: #1a1a1a; }' +
+    '.bs-sewn-note { flex: 0 0 100%; width: 100%; margin-top: 10px; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 14px; line-height: 1.4; font-weight: 400; color: #1a1a1a; }' +
     'html.bsd .bs-sewn-note { color: #e6e4e0; }' +
     '@media screen and (max-width: ' + MOBILE_MAX_WIDTH + ') { .bs-sewn-note { font-size: 11px; } }' +
     // размеры, которые шьем, выглядят так же, как размеры в наличии
@@ -568,7 +568,7 @@ try {
     note = document.createElement('div');
     note.className = 'bs-sewn-note';
     note.textContent = SEWN_NOTE;
-    wrap.parentNode.insertBefore(note, wrap.nextSibling);
+    wrap.appendChild(note);
   }
   function addSewn(btn) {
     var box = btn.closest(CONTAINER_SEL);
@@ -2831,10 +2831,11 @@ try {
     '.bs-sg a, .bs-sg-close { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }' +
     '.bs-sg table { width: 100%; margin-top: 24px; border-collapse: collapse; font-variant-numeric: tabular-nums; }' +
     '.bs-sg th, .bs-sg td { padding: 9px 8px 9px 0; border-bottom: 1px solid #dcdcdc; text-align: left; white-space: nowrap; }' +
+    '.bs-sg th:first-child { width: 18%; } .bs-sg th:nth-child(2) { width: 14%; } .bs-sg:focus { outline: none; }' +
     '.bs-sg tr.bs-sg-now td { border-bottom-color: #1a1a1a; }' +
-    'html.bsd .bs-sg { background: #1a1a1a; color: #e6e4e0; }' +
-    'html.bsd .bs-sg th, html.bsd .bs-sg td { border-bottom-color: #3a3a3a; }' +
-    'html.bsd .bs-sg tr.bs-sg-now td { border-bottom-color: #e6e4e0; }' +
+    'html.bsd .bs-sg { background: #161616 !important; color: #e6e4e0 !important; }' +
+    'html.bsd .bs-sg th, html.bsd .bs-sg td { border-bottom-color: #3a3a3a !important; }' +
+    'html.bsd .bs-sg tr.bs-sg-now td { border-bottom-color: #e6e4e0 !important; }' +
     '@media screen and (max-width: 640px) { .bs-sg { padding: 24px 20px; font-size: 13px; } .bs-sg-row { font-size: 11px; } }';
   document.head.appendChild(css);
 
@@ -2915,11 +2916,10 @@ try {
       var r = dlg.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
     });
-    var root = document.documentElement, was = root.style.overflow;
-    root.style.overflow = 'hidden';
-    dlg.addEventListener('close', function () { root.style.overflow = was; });
     document.body.appendChild(dlg);
+    dlg.tabIndex = -1;
     dlg.showModal();
+    dlg.focus();
   }
 
   function place() {

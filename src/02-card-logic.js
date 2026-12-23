@@ -68,7 +68,7 @@
     'a.t-btn.js-cl-preorder, .t-btn.js-cl-preorder, .js-cl-preorder {' +
       'background-color: var(--cl-bg, transparent) !important; ' + common +
     '}' +
-    '.bs-sewn-note { margin-top: 10px; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 14px; line-height: 1.4; font-weight: 400; color: #1a1a1a; }' +
+    '.bs-sewn-note { flex: 0 0 100%; width: 100%; margin-top: 10px; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 14px; line-height: 1.4; font-weight: 400; color: #1a1a1a; }' +
     'html.bsd .bs-sewn-note { color: #e6e4e0; }' +
     '@media screen and (max-width: ' + MOBILE_MAX_WIDTH + ') { .bs-sewn-note { font-size: 11px; } }' +
     // размеры, которые шьем, выглядят так же, как размеры в наличии
@@ -432,7 +432,7 @@
     note = document.createElement('div');
     note.className = 'bs-sewn-note';
     note.textContent = SEWN_NOTE;
-    wrap.parentNode.insertBefore(note, wrap.nextSibling);
+    wrap.appendChild(note);
   }
   function addSewn(btn) {
     var box = btn.closest(CONTAINER_SEL);
