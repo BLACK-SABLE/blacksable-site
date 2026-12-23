@@ -91,7 +91,8 @@
       brand: { '@type': 'Brand', name: 'Black Sable' }, offers: offers };
     if (descr) data.description = descr;
     if (imgs.length) data.image = imgs;
-    if (p.sku) data.sku = String(p.sku);
+    var sku = p.sku || (eds[0] && eds[0].sku);   // у товара с размерами артикул может стоять только у размеров
+    if (sku) data.sku = String(sku);
     if (color) data.color = color;
     return data;
   }
