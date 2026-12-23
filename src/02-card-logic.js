@@ -56,6 +56,8 @@
 
   var styleEl = document.createElement('style');
   styleEl.textContent =
+    // линия из «_» в мобильной карточке (блок 744) длиннее экрана и сдвигала страницу вбок — обрезаем по краю
+    '@media screen and (max-width: 640px) { [data-record-type="744"] .t744__title { overflow-x: clip; } }' +
     '.js-option-hidden { display: none !important; }' +
     // цвет заливки через переменную, чтобы работал ховер
     '.js-cl-subscribe { --cl-bg: #ffffff; }' +
