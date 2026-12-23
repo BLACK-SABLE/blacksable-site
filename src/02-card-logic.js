@@ -74,19 +74,19 @@
     // размеры, которые шьем, выглядят так же, как размеры в наличии
     '.bs-sewn .t-product__option-item { opacity: 1 !important; }' +
     // размеры: в наличии — яркая рамка и цифра, под заказ — тихие, выбранный — залит целиком.
-    // text-fill нужен, потому что тёмная тема ставит color инлайном. Наличие размера ведёт 04-colors.js (js-cs-size-out)
+    // text-fill нужен, потому что тёмная тема ставит color инлайном. js-cs-size-out ставит 04-colors.js, а на карточках, которые он не ведёт, — markSizes ниже
     'html { --bs-ink: #1a1a1a; --bs-paper: #ffffff; --bs-line: #dcdcdc; --bs-mute: #8c8c8c; }' +
     'html.bsd { --bs-ink: #ffffff; --bs-paper: #1a1a1a; --bs-line: #3a3a3a; --bs-mute: #8c8c8c; }' +
-    'html .cs-managed .t-product__option-item_buttons { opacity: 1 !important; border-color: var(--bs-ink) !important; }' +
-    'html .cs-managed .t-product__option-item_buttons .t-product__option-title { opacity: 1 !important; -webkit-text-fill-color: var(--bs-ink) !important; }' +
-    'html .cs-managed .t-product__option-item_buttons.js-cs-size-out { border-color: var(--bs-line) !important; }' +
-    'html .cs-managed .t-product__option-item_buttons.js-cs-size-out .t-product__option-title { -webkit-text-fill-color: var(--bs-mute) !important; }' +
-    'html.bsd .cs-managed .t-product__option-item_buttons.t-product__option-item_active, html .cs-managed .t-product__option-item_buttons.t-product__option-item_active { background-color: var(--bs-ink) !important; border-color: var(--bs-ink) !important; }' +
-    'html .cs-managed .t-product__option-item_buttons.t-product__option-item_active .t-product__option-title { -webkit-text-fill-color: var(--bs-paper) !important; }' +
+    'html .bs-size .t-product__option-item_buttons { opacity: 1 !important; border-color: var(--bs-ink) !important; }' +
+    'html .bs-size .t-product__option-item_buttons .t-product__option-title { opacity: 1 !important; -webkit-text-fill-color: var(--bs-ink) !important; }' +
+    'html .bs-size .t-product__option-item_buttons.js-cs-size-out { border-color: var(--bs-line) !important; }' +
+    'html .bs-size .t-product__option-item_buttons.js-cs-size-out .t-product__option-title { -webkit-text-fill-color: var(--bs-mute) !important; }' +
+    'html.bsd .bs-size .t-product__option-item_buttons.t-product__option-item_active, html .bs-size .t-product__option-item_buttons.t-product__option-item_active { background-color: var(--bs-ink) !important; border-color: var(--bs-ink) !important; }' +
+    'html .bs-size .t-product__option-item_buttons.t-product__option-item_active .t-product__option-title { -webkit-text-fill-color: var(--bs-paper) !important; }' +
     // словами о выбранном размере, в той же строке
-    '.cs-managed .t-product__option-variants_buttons::after { display: block !important; position: static !important; width: auto !important; height: 30px !important; border: 0 !important; background: none !important; transform: none !important; margin-top: 0 !important; padding: 0 !important; align-self: flex-start; margin-left: 6px; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 12px; line-height: 30px; white-space: nowrap; color: var(--bs-ink); }' +
-    '.cs-managed .t-product__option-variants_buttons:has(.t-product__option-item_active:not(.js-cs-size-out))::after { content: "в наличии"; }' +
-    '.cs-managed .t-product__option-variants_buttons:has(.t-product__option-item_active.js-cs-size-out)::after { content: "под заказ"; }' +
+    '.bs-size .t-product__option-variants_buttons::after { display: block !important; position: static !important; width: auto !important; height: 30px !important; border: 0 !important; background: none !important; transform: none !important; margin-top: 0 !important; padding: 0 !important; align-self: flex-start; margin-left: 6px; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 12px; line-height: 30px; white-space: nowrap; color: var(--bs-ink); }' +
+    '.bs-size .t-product__option-variants_buttons:has(.t-product__option-item_active:not(.js-cs-size-out))::after { content: "в наличии"; }' +
+    '.bs-size .t-product__option-variants_buttons:has(.t-product__option-item_active.js-cs-size-out)::after { content: "под заказ"; }' +
     // если свойство «Размер» снова станет списком (сбой каталога) — значение остаётся читаемым
     'html.bsd .t-product__option-select { -webkit-text-fill-color: #1a1a1a !important; }' +
     '.js-cl-subscribe *, .js-cl-preorder * { color: ' + TEXT_COLOR + ' !important; font-size: inherit !important; }' +
@@ -223,6 +223,18 @@
     return window.__pageColor || '';
   }
 
+  // вид размеров одинаков на всех карточках. Простые карточки (один вариант) 04-colors.js не ведёт:
+  // там сами отмечаем, чего нет в наличии, и показываем единственный размер выбранным (Тильда его гасит при нуле)
+  function markSizes(opt) {
+    addClass(opt, 'bs-size');
+    if (opt.classList.contains('cs-managed')) return;
+    var items = opt.querySelectorAll('.t-product__option-item_buttons');
+    items.forEach(function (l) {
+      (l.classList.contains('t-product__option-item_disabled') ? addClass : removeClass)(l, 'js-cs-size-out');
+    });
+    if (items.length === 1) addClass(items[0], 't-product__option-item_active');
+  }
+
   // видна только «Размер»; скрытые характеристики выставляются так, чтобы в корзину попала верная комбинация
   function processOptions() {
     var color = pageColor();
@@ -233,7 +245,7 @@
       if (!name) return; // название не нашли: оставляем как есть
 
       var keep = KEEP.indexOf(name) > -1;
-      if (keep) { removeClass(opt, 'js-option-hidden'); return; } // размеры не трогаем: кликабельны все
+      if (keep) { removeClass(opt, 'js-option-hidden'); markSizes(opt); return; } // размеры не трогаем: кликабельны все
       addClass(opt, 'js-option-hidden');
 
       var vals = readValues(opt);
