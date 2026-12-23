@@ -134,7 +134,7 @@
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
       var o = sizeOption(box), s = o && o.querySelector('select');
-      open(k, s ? norm(s.value) : '');
+      open(kind(box, sizes(o)) || k, s ? norm(s.value) : '');   // вид вещи — в момент клика: размеры могли подгрузиться позже
     });
     var visible = opt && opt.offsetParent !== null;
     if (visible) {
