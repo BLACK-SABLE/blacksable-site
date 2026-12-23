@@ -22,7 +22,6 @@
   css.textContent =
     '.bs-sg-link { position: relative; top: -1px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 15px; height: 15px; margin: 0 0 0 7px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; cursor: pointer; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 10px; line-height: 1; font-weight: 400; color: inherit; vertical-align: middle; }' +
     '.bs-sg-link::after { content: ""; position: absolute; inset: -14px -14px -4px; }' +      // удобная зона нажатия на телефоне
-    '.bs-sg-row { font-family: "Avenir", "Avenir Next", sans-serif; font-size: 12px; line-height: 1.4; margin-bottom: 14px; }' +
     '.bs-sg-title { display: inline-block !important; vertical-align: middle; }' +
     '.bs-sg { box-sizing: border-box; width: 560px; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: 32px; border: 0; border-radius: 0; overflow: auto; overscroll-behavior: contain; background: #ffffff; color: #1a1a1a; font-family: "Avenir", "Avenir Next", sans-serif; font-size: 14px; line-height: 1.5; font-weight: 400; text-align: left; }' +
     '.bs-sg::backdrop { background: rgba(0,0,0,.45); }' +
@@ -38,7 +37,7 @@
     'html.bsd .bs-sg { background: #161616 !important; color: #e6e4e0 !important; }' +
     'html.bsd .bs-sg th, html.bsd .bs-sg td { border-bottom-color: #3a3a3a !important; }' +
     'html.bsd .bs-sg tr.bs-sg-now td { border-bottom-color: #e6e4e0 !important; }' +
-    '@media screen and (max-width: 640px) { .bs-sg { padding: 24px 20px; font-size: 13px; } .bs-sg-row { font-size: 11px; } }';
+    '@media screen and (max-width: 640px) { .bs-sg { padding: 24px 20px; font-size: 13px; } }';
   document.head.appendChild(css);
 
   function norm(s) { return (s || '').replace(/[\s\u00a0]+/g, ' ').trim(); }
@@ -128,7 +127,9 @@
   function place() {
     var box = card();
     if (!box || box.querySelector('.bs-sg-link')) return;
-    var opt = sizeOption(box), list = sizes(opt), k = kind(box, list);
+    var opt = sizeOption(box);
+    if (!opt || opt.offsetParent === null) return;
+    var k = kind(box, sizes(opt));
     if (!k) return;
     var b = el('button', '?', 'bs-sg-link');
     b.type = 'button';
@@ -139,19 +140,10 @@
       var o = sizeOption(box), s = o && o.querySelector('select');
       open(kind(box, sizes(o)) || k, s ? norm(s.value) : '');   // вид вещи — в момент клика: размеры могли подгрузиться позже
     });
-    var visible = opt && opt.offsetParent !== null;
-    if (visible) {
-      var t = opt.querySelector('.js-product-edition-option-name');
-      t.classList.add('bs-sg-title');
-      t.parentNode.insertBefore(b, t.nextSibling);
-      return;
-    }
-    var w = box.querySelector('.js-product-controls-wrapper') || box.querySelector('[class*="btns-wrapper"], [class*="btn-wrapper"]');
-    if (!w) return;
-    var row = el('div', '', 'bs-sg-row');
-    row.appendChild(el('span', 'Размер'));
-    row.appendChild(b);
-    w.parentNode.insertBefore(row, w);
+    // ставим только когда Тильда уже показала выбор размера; отдельной строки не добавляем (23.12.2026: она двоилась)
+    var t = opt.querySelector('.js-product-edition-option-name');
+    t.classList.add('bs-sg-title');
+    t.parentNode.insertBefore(b, t.nextSibling);
   }
 
   var timer = null;
