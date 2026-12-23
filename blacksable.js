@@ -2856,11 +2856,11 @@ try {
   }
   function kind(box, list) {
     var p = location.pathname.toLowerCase();
-    var n = ((box.querySelector('.js-product-name') || {}).textContent || '') + ' ' + document.title;
-    if (/шарф|горжетк|повязк|платок/i.test(n)) return '';
-    if (/мюли|тапоч/i.test(n)) return 'shoes';
-    if (/перчатк|варежк/i.test(n)) return 'hands';
-    if (/^\/item_acc_/.test(p)) return /шапк|ушанк|капор|чалм|боярк|панам|кубанк|берет/i.test(n) ? 'head' : '';
+    // по адресу страницы: в описаниях встречаются названия других вещей
+    if (/sharf|gorzhetk|pov[ay]*zk|platok/.test(p)) return '';
+    if (/tapochki|muli|myuli/.test(p)) return 'shoes';
+    if (/perchatk|varezhk/.test(p)) return 'hands';
+    if (/^\/item_acc_/.test(p)) return /shapk|ushank|kapor|chalm|boyark|panam|kubank|beret/.test(p) ? 'head' : '';
     if (/^\/item_m_/.test(p)) return 'men';
     if (!list.length || list.every(function (s) { return /one\s*size/i.test(s); })) return 'one';
     return 'women';
