@@ -3184,7 +3184,7 @@ try {
     ['1744883993444', 0, 80], ['1744883993464', 1, 80], ['1744883993483', 2, 80], ['176260351893731710', 3, 80],
     ['1744883993492', 0, 123], ['1744883993503', 1, 123]
   ].map(function (e) {
-    return FOOT + ' .tn-elem[data-elem-id="' + e[0] + '"]{left:calc(40px + (100% - 80px)*' + e[1] * 0.25 + ')' + I + 'top:' + e[2] + 'px' + I + '}';
+    return FOOT + ' .tn-elem[data-elem-id="' + e[0] + '"]{left:calc(40px + (100% - 80px)*' + [0, 0.26, 0.5, 0.8][e[1]] + ')' + I + 'top:' + e[2] + 'px' + I + '}';
   }).join('') +
     FOOT + ' .t396__artboard{height:270px' + I + '}' +
     FOOT + ' .tn-elem[data-elem-id="1744199617141"]{left:40px' + I + 'width:calc(100% - 80px)' + I + '}' +
@@ -3194,7 +3194,8 @@ try {
   var s = document.createElement('style');
   s.textContent = '@media screen and (min-width:641px) and (max-width:959px){' + portrait + '}' +
     '@media screen and (min-width:960px) and (max-width:1199px){' + landscape + '}' +
-    '@media screen and (min-width:641px) and (max-width:1199px){' + foot + '}';
+    '@media screen and (min-width:641px) and (max-width:1199px){' + foot +
+      '.t760__title-wrapper{overflow:hidden}}';   // карточка товара: линия под ценой выходила за край и качала страницу вбок
   document.head.appendChild(s);
 
   // ---------- 4) остальные Zero-блоки
@@ -3217,7 +3218,13 @@ try {
         var r = e.getBoundingClientRect(), y = r.top - q.top;
         // запасные варианты для телефона Тильда уводит за край блока — их не считаем
         if (!r.width || y < -5 || y > q.height || r.right < 0 || r.left > V / 2 + 640) return;
-        items.push({ e: e, x: r.left, y: y, w: r.width, h: r.height, r: r.right, t: (e.textContent || '').replace(/\s+/g, ' ').trim() });
+        // у подписей смотрим на сами буквы, а не на рамку: рамка бывает шире экрана
+        var t = r;
+        if (!e.querySelector('img,video,form,svg') && (e.textContent || '').trim()) {
+          var g = document.createRange(); g.selectNodeContents(e); t = g.getBoundingClientRect();
+          if (!t.width) t = r;
+        }
+        items.push({ e: e, tl: t.left, tr: t.right, x: r.left, y: y, w: r.width, h: r.height, r: r.right, t: (e.textContent || '').replace(/\s+/g, ' ').trim() });
       });
       if (!items.length) return;
 
@@ -3232,9 +3239,9 @@ try {
       }
       var overlap = line.some(function (a, n) { return line.some(function (b, k) { return k > n && Math.min(a.r, b.r) - Math.max(a.x, b.x) > 6 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 6; }); });
 
-      var L = Math.min.apply(null, items.map(function (i) { return i.x; })), R = Math.max.apply(null, items.map(function (i) { return i.r; }));
+      var L = Math.min.apply(null, items.map(function (i) { return i.tl; })), R = Math.max.apply(null, items.map(function (i) { return i.tr; }));
       var body = items.filter(function (i) { return line.indexOf(i) < 0; });
-      var cut = body.some(function (i) { return i.r > V + 2; });
+      var cut = body.some(function (i) { return i.tr > V + 2; });
       var k = 1, shift = 0;
       if (cut) {
         k = Math.min(1, (V - 2 * M) / (R - L)); shift = M - k * L;
