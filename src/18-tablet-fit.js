@@ -13,7 +13,7 @@
   var TEXT = {
     rec943902176:  ['943902176174360070856757190', '943902176174488835608993920'],      // О бренде
     rec947630096:  ['947630096174360070856757190', '9476300961788188878290000001'],     // Политика и реквизиты
-    rec947668036:  ['947668036174360070856757190', '9476680361788188413519000002'],     // Индивидуальный пошив
+    rec947668036:  ['', '9476680361788188413519000002'],                                // Индивидуальный пошив (крошки внутри группы)
     rec947729891:  ['947729891174360070856757190', '9477298911788186881165000001'],     // Подарочная карта
     rec1097506681: ['1097506681174360070856757190', '10975066811788185112924000001']    // Как оформить заказ
   };
@@ -24,10 +24,10 @@
   var portrait = Object.keys(TEXT).map(function (r) {
     var t = g(r, TEXT[r][1]);
     return '#' + r + ' .t396__artboard{height:auto' + I + 'padding-bottom:60px}' +
-      g(r, TEXT[r][0]) + '{left:40px' + I + '}' +
+      (TEXT[r][0] ? g(r, TEXT[r][0]) + '{left:40px' + I + '}' : '') +
       t + '{position:relative' + I + 'left:40px' + I + 'width:calc(100% - 80px)' + I + 'height:auto' + I + '}' +
-      t + ' .tn-molecule{width:100%' + I + 'height:auto' + I + '}' +
-      t + ' .tn-elem,' + t + ' .tn-atom,' + t + ' .tn-atom__img{width:100%' + I + 'max-width:100%' + I + 'height:auto' + I + '}';
+      t + '>.tn-molecule{width:100%' + I + 'height:auto' + I + '}' +
+      [' .tn-atom', ' .tn-atom__img', ''].map(function (x) { return t + '>.tn-molecule>.tn-elem' + x; }).join() + '{width:100%' + I + 'max-width:100%' + I + 'height:auto' + I + '}';
   }).join('');
 
   var map = ROOM + ' .tn-elem__9437727661788190059892000002', room = g('rec943772766', '943772766174489124569363980'),
@@ -48,11 +48,11 @@
     ['1744883993444', 0, 80], ['1744883993464', 1, 80], ['1744883993483', 2, 80], ['176260351893731710', 3, 80],
     ['1744883993492', 0, 123], ['1744883993503', 1, 123]
   ].map(function (e) {
-    return FOOT + ' .tn-elem[data-elem-id="' + e[0] + '"]{left:calc(40px + (100vw - 80px)*' + e[1] * 0.25 + ')' + I + 'top:' + e[2] + 'px' + I + '}';
+    return FOOT + ' .tn-elem[data-elem-id="' + e[0] + '"]{left:calc(40px + (100% - 80px)*' + e[1] * 0.25 + ')' + I + 'top:' + e[2] + 'px' + I + '}';
   }).join('') +
     FOOT + ' .t396__artboard{height:270px' + I + '}' +
     FOOT + ' .tn-elem[data-elem-id="1744199617141"]{left:40px' + I + 'width:calc(100% - 80px)' + I + '}' +
-    FOOT + ' .tn-group__9163256831791327028058000007{left:calc(40px + (100vw - 80px)*.5)' + I + 'top:123px' + I + '}' +
+    FOOT + ' .tn-group__9163256831791327028058000007{left:calc(40px + (100% - 80px)*.5)' + I + 'top:123px' + I + '}' +
     FOOT + ' .tn-elem[data-elem-id="1771585071457000015"]{left:calc(50% - 62px)' + I + 'top:230px' + I + '}';
 
   var s = document.createElement('style');
