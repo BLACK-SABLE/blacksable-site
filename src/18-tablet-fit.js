@@ -50,14 +50,20 @@
   ].map(function (e) {
     return FOOT + ' .tn-elem[data-elem-id="' + e[0] + '"]{left:calc(40px + (100% - 80px)*' + [0, 0.26, 0.5, 0.8][e[1]] + ')' + I + 'top:' + e[2] + 'px' + I + '}';
   }).join('') +
-    FOOT + ' .t396__artboard{height:270px' + I + '}' +
     FOOT + ' .tn-elem[data-elem-id="1744199617141"]{left:40px' + I + 'width:calc(100% - 80px)' + I + '}' +
     FOOT + ' .tn-group__9163256831791327028058000007{left:calc(40px + (100% - 80px)*.5)' + I + 'top:123px' + I + '}' +
     FOOT + ' .tn-elem[data-elem-id="1771585071457000015"]{left:calc(50% - 62px)' + I + 'top:230px' + I + '}';
 
+  // подвал Тильда увеличивает по ширине экрана (от 640 и от 960) и сама пишет ему высоту с !important,
+  // поэтому высота считается так же, а селектор сильнее (html body)
+  function footHeight(base) {
+    return ['artboard', 'carrier', 'filter'].map(function (n) { return 'html body ' + FOOT + ' .t396__' + n; }).join() +
+      '{height:calc(270 / ' + base + ' * 100vw)' + I + '}';
+  }
+
   var s = document.createElement('style');
-  s.textContent = '@media screen and (min-width:641px) and (max-width:959px){' + portrait + '}' +
-    '@media screen and (min-width:960px) and (max-width:1199px){' + landscape + '}' +
+  s.textContent = '@media screen and (min-width:641px) and (max-width:959px){' + portrait + footHeight(640) + '}' +
+    '@media screen and (min-width:960px) and (max-width:1199px){' + landscape + footHeight(960) + '}' +
     '@media screen and (min-width:641px) and (max-width:1199px){' + foot +
       '.t760__title-wrapper{overflow:hidden}}';   // карточка товара: линия под ценой выходила за край и качала страницу вбок
   document.head.appendChild(s);
@@ -66,7 +72,8 @@
   var M = 24, touched = [];
   function tablet() { return window.matchMedia('(min-width:641px) and (max-width:1199px)').matches; }
   function set(el, k, v) { touched.push([el, k, el.style.getPropertyValue(k)]); el.style.setProperty(k, v); }
-  function reset() { while (touched.length) { var t = touched.pop(); if (t[2]) t[0].style.setProperty(t[1], t[2]); else t[0].style.removeProperty(t[1]); } }
+  function undo(to) { while (touched.length > to) { var t = touched.pop(); if (t[2]) t[0].style.setProperty(t[1], t[2]); else t[0].style.removeProperty(t[1]); } }
+  function reset() { undo(0); }
 
   function fit() {
     reset();
@@ -124,6 +131,20 @@
         body.forEach(function (i) {
           if (!i.t || i.t.length > 40 || i.h > 30) return;
           set(i.e, 'transform-origin', '0 0'); set(i.e, 'transform', 'scale(' + (1 / k).toFixed(4) + ')');
+        });
+        // абзацы — тоже обычного размера: та же ширина, больше строк; если под абзацем не хватает места, не трогаем
+        body.forEach(function (i) {
+          if (!i.t || (i.t.length <= 40 && i.h <= 30) || i.e.querySelector('img,video,form,.tn-elem')) return;
+          var top = i.e.getBoundingClientRect().top, mark = touched.length;
+          set(i.e, 'width', (i.e.offsetWidth * k).toFixed(0) + 'px'); set(i.e, 'height', 'auto');
+          set(i.e, 'transform-origin', '0 0'); set(i.e, 'transform', 'scale(' + (1 / k).toFixed(4) + ')');
+          var b = i.e.getBoundingClientRect(), end = ab.getBoundingClientRect().bottom;
+          var tight = b.bottom > end || body.some(function (o) {
+            if (o === i) return false;
+            var c = o.e.getBoundingClientRect();
+            return c.top > top && c.top < b.bottom + 8 && Math.min(c.right, b.right) - Math.max(c.left, b.left) > 2;
+          });
+          if (tight) undo(mark);
         });
       }
       if (home && (cut || overlap)) {
