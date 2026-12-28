@@ -3221,8 +3221,14 @@ try {
         // у подписей смотрим на сами буквы, а не на рамку: рамка бывает шире экрана
         var t = r;
         if (!e.querySelector('img,video,form,svg') && (e.textContent || '').trim()) {
-          var g = document.createRange(); g.selectNodeContents(e); t = g.getBoundingClientRect();
-          if (!t.width) t = r;
+          var walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), n, box = null;
+          while ((n = walk.nextNode())) {
+            if (!n.textContent.trim()) continue;
+            var range = document.createRange(); range.selectNodeContents(n);
+            var c = range.getBoundingClientRect();
+            if (c.width) box = box ? { left: Math.min(box.left, c.left), right: Math.max(box.right, c.right) } : c;
+          }
+          t = box || r;
         }
         items.push({ e: e, tl: t.left, tr: t.right, x: r.left, y: y, w: r.width, h: r.height, r: r.right, t: (e.textContent || '').replace(/\s+/g, ' ').trim() });
       });
