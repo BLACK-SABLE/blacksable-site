@@ -15,3 +15,5 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_015KkesFEdxhFMSPe2pVVquH"
 git push -q origin main
 echo "Выпущена версия $(cat version.txt)"
+echo "Теперь открыть в браузере: https://purge.jsdelivr.net/gh/BLACK-SABLE/blacksable-site@main/blacksable.js"
+echo "(иначе запасная копия, которую сайт берет при медленной сети, останется старой до 12 часов)"
