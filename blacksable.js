@@ -3100,7 +3100,16 @@ try {
   window.__bsTabletMenuInit = true;
 
   var FULL = '#rec3704517101', PHONE = '#rec3468386801';
-  if (!document.querySelector(FULL) || !document.querySelector(PHONE)) return;   // шапку пересобрали — ничего не трогаем
+  var phone = document.querySelector(PHONE);
+  if (!document.querySelector(FULL) || !phone) return;   // шапку пересобрали — ничего не трогаем
+  function tablet() { return window.matchMedia('(min-width:641px) and (max-width:980px)').matches; }
+
+  // Тильда включает подменю «Коллекции» только у блока, видимого на этой ширине: сообщаем ей новую границу.
+  phone.setAttribute('data-screen-max', '980px');
+  function submenu() {
+    if (!tablet() || phone.querySelector('.t-menusub__target-link')) return;          // уже включено
+    if (typeof window.t_menusub__init === 'function') window.t_menusub__init(PHONE.replace('#rec', ''));
+  }
 
   var s = document.createElement('style');
   s.textContent = '@media screen and (min-width:641px) and (max-width:980px){' +
@@ -3112,13 +3121,14 @@ try {
   // Тёмная тема красит элементы один раз. Пока кнопка скрыта, её высота 0, и полоски получают цвет фона.
   function paint() {
     if (!document.documentElement.classList.contains('bsd')) return;
-    if (!window.matchMedia('(min-width:641px) and (max-width:980px)').matches) return;
+    if (!tablet()) return;
     [].forEach.call(document.querySelectorAll(PHONE + ' .t-menu-burger span'), function (e) {
       if (e.style.backgroundColor === 'rgb(17, 17, 17)') e.style.setProperty('background-color', 'rgb(230, 228, 224)', 'important');
     });
   }
   paint();
   [500, 1500, 4000].forEach(function (t) { setTimeout(paint, t); });
-  window.addEventListener('resize', function () { setTimeout(paint, 300); });
+  [1500, 4000].forEach(function (t) { setTimeout(submenu, t); });   // после собственного запуска Тильды (0,5 с)
+  window.addEventListener('resize', function () { setTimeout(paint, 300); setTimeout(submenu, 1200); });
 })();
 } catch (e) { if (window.console) console.warn('[blacksable] 17-tablet-menu:', e); }
